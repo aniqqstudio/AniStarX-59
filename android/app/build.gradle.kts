@@ -16,7 +16,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.anistarx.app"
+    namespace = "com.anidash.anime"
     compileSdk = 36
     ndkVersion = "27.0.12077973"
 
@@ -27,7 +27,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.anistarx.app"
+        applicationId = "com.anidash.anime"
         minSdk = flutter.minSdkVersion
         targetSdk = 36
         versionCode = flutter.versionCode
@@ -56,7 +56,7 @@ android {
         }
 
         getByName("release") {
-            // Use debug signing if no keystore is present (Codespaces / CI)
+            // Use debug signing if no keystore (Codespaces / CI friendly)
             signingConfig = if (keystorePropertiesFile.exists()) {
                 signingConfigs.getByName("release")
             } else {
