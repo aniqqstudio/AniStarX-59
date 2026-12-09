@@ -22,7 +22,7 @@
     <application
         android:allowBackup="false"
         android:fullBackupContent="false"
-        android:label="AniDash"
+        android:label="AniStarX"
         android:name="${applicationName}"
         android:extractNativeLibs="true"
         android:icon="@mipmap/ic_launcher"
@@ -33,6 +33,12 @@
         android:enableOnBackInvokedCallback="true"
         android:usesCleartextTraffic="false"
         android:networkSecurityConfig="@xml/network_security_config">
+
+        <!-- AdMob App ID -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-3789848201437175~5442456290"/>
+
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -55,11 +61,11 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="anidash" android:host="app" />
-                <data android:scheme="anidash" android:host="anime" />
-                <data android:scheme="anidash" android:host="details" />
-                <data android:scheme="anidash" android:host="watch" />
-                <data android:scheme="anidash" android:host="episode" />
+                <data android:scheme="anistarx" android:host="app" />
+                <data android:scheme="anistarx" android:host="anime" />
+                <data android:scheme="anistarx" android:host="details" />
+                <data android:scheme="anistarx" android:host="watch" />
+                <data android:scheme="anistarx" android:host="episode" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
@@ -69,17 +75,6 @@
                     android:scheme="https"
                     android:host="anilist.co"
                     android:pathPrefix="/anime" />
-            </intent-filter>
-            <intent-filter android:autoVerify="true">
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="anidashweb.vercel.app" android:pathPrefix="/c" />
-                <data android:scheme="https" android:host="anidashweb.vercel.app" android:pathPrefix="/anime" />
-                <data android:scheme="https" android:host="anidashweb.vercel.app" android:pathPrefix="/episode" />
-                <data android:scheme="https" android:host="www.anidashweb.vercel.app" android:pathPrefix="/c" />
-                <data android:scheme="https" android:host="www.anidashweb.vercel.app" android:pathPrefix="/anime" />
-                <data android:scheme="https" android:host="www.anidashweb.vercel.app" android:pathPrefix="/episode" />
             </intent-filter>
         </activity>
 
@@ -128,15 +123,15 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="anistarx" android:host="callback" />
                 <data android:scheme="anidash" android:host="callback" />
-                <data android:scheme="shonenx" android:host="callback" />
             </intent-filter>
-            <intent-filter android:label="AniDash MyAnimeList OAuth">
+            <intent-filter android:label="AniStarX MyAnimeList OAuth">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data
-                    android:scheme="anidash"
+                    android:scheme="anistarx"
                     android:host="mal-auth" />
             </intent-filter>
         </activity>
